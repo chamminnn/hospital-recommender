@@ -10,16 +10,16 @@ st.set_page_config(page_title="AI 진료과 추천 서비스", page_icon="🏥",
 # --- [데이터 및 모델 로드] ---
 @st.cache_resource
 def load_model_and_data():
-    # 💡 [수정된 부분] 코랩에 업로드해 둔 엑셀(또는 CSV) 파일을 바로 읽어옵니다.
-    # 파일 형식이 csv라면 pd.read_csv('symptoms.csv') 로 변경하세요.
+    # 깃허브에 함께 올린 엑셀 파일 이름
     file_path = 'symptoms data.xlsx'
 
     try:
         df = pd.read_excel(file_path)
-        # 만약 파일 컬럼명이 다르면 여러분의 파일에 맞게 'symptom', 'department'로 수정해야 합니다.
+        # 만약 파일 컬럼명이 다르면 파일에 맞게 'symptom', 'department'로 수정해야 합니다.
     except Exception as e:
-        # 파일이 없을 경우를 대비한 기본 데이터 예외 처리
-        st.error(f"코랩 세션에서 '{file_path}' 파일을 찾을 수 없습니다. 기본 데이터를 사용합니다.")
+        # 💡 [수정] 코랩 문구를 지우고 스트림릿 환경에 맞는 에러 메시지와 실제 에러 원인(e)을 출력하도록 변경했습니다.
+        st.error(f"'{file_path}' 파일을 로드하는 중 에러가 발생했습니다. (원인: {e})")
+        st.info("임시로 기본 예시 데이터를 사용하여 서비스를 실행합니다.")
         symptoms_data = [("목이 아프고 콧물이 나와요", "이비인후과"), ("배가 아프고 설사해요", "내과")]
         df = pd.DataFrame(symptoms_data, columns=['symptom', 'department'])
 
