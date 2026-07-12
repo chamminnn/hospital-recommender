@@ -11,7 +11,7 @@ st.set_page_config(page_title="AI 진료과 추천 서비스", page_icon="🏥",
 @st.cache_resource
 def load_model_and_data():
     # 깃허브에 함께 올린 엑셀 파일 이름
-    file_path = 'symptoms data.xlsx'
+    file_path = 'symptoms_data.xlsx'
 
     try:
         df = pd.read_excel(file_path)
