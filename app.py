@@ -10,8 +10,10 @@ st.set_page_config(page_title="AI 진료과 추천 서비스", page_icon="🏥",
 # --- [데이터 및 모델 로드] ---
 @st.cache_resource
 def load_model_and_data():
-    # 깃허브에 함께 올린 엑셀 파일 이름
-    file_path = 'symptoms_data.xlsx'
+    # 현재 app.py 파일이 있는 디렉토리 경로를 가져옵니다.
+    current_dir = os.path.dirname(os.path.abspath(__file__))
+    # 디렉토리 경로와 파일명을 안전하게 결합합니다.
+    file_path = os.path.join(current_dir, 'symptoms_data.xlsx')
 
     try:
         df = pd.read_excel(file_path)
