@@ -1,7 +1,6 @@
 import streamlit as st
 import pandas as pd
 import numpy as np
-import os  # 👈 이 부분이 누락되어 NameError가 발생했습니다!
 from sentence_transformers import SentenceTransformer
 from sklearn.metrics.pairwise import cosine_similarity
 
@@ -9,15 +8,11 @@ st.set_page_config(page_title="AI 진료과 추천 서비스", page_icon="🏥",
 
 @st.cache_resource
 def load_model_and_data():
-    # 현재 app.py 파일이 있는 디렉토리 경로를 가져옵니다.
-    current_dir = os.path.dirname(os.path.abspath(__file__))
-    file_path = os.path.join(current_dir, 'symptoms_data.xlsx')
-    
+    file_path = 'symptoms_data.xlsx'
     try:
         df = pd.read_excel(file_path)
     except Exception as e:
-        # 에러 발생 시 경로를 화면에 출력하여 디버깅을 돕습니다.
-        st.error(f"'{file_path}' 파일을 찾을 수 없습니다. (원인: {e})")
+        st.error(f"'{file_path}' 파일을 찾을 수 없습니다. 기본 데이터를 사용합니다.")
         symptoms_data = [("목이 아프고 콧물이 나와요", "이비인후과"), ("배가 아프고 설사해요", "내과")]
         df = pd.DataFrame(symptoms_data, columns=['symptom', 'department'])
 
