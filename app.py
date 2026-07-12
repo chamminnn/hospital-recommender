@@ -11,8 +11,9 @@ def load_model_and_data():
     file_path = 'symptoms_data.xlsx'
     try:
         df = pd.read_excel(file_path)
-    except Exception as e:
-        st.error(f"'{file_path}' 파일을 찾을 수 없습니다. 기본 데이터를 사용합니다.")
+   except Exception as e:
+    st.error(f"파일 로드 실패!")
+    st.write(e)
         symptoms_data = [("목이 아프고 콧물이 나와요", "이비인후과"), ("배가 아프고 설사해요", "내과")]
         df = pd.DataFrame(symptoms_data, columns=['symptom', 'department'])
 
