@@ -12,8 +12,8 @@ def load_model_and_data():
     try:
         df = pd.read_excel(file_path)
    except Exception as e:
-    st.error(f"파일 로드 실패!")
-    st.write(e)
+        st.error(f"파일 로드 실패!: {e}")
+        
         symptoms_data = [("목이 아프고 콧물이 나와요", "이비인후과"), ("배가 아프고 설사해요", "내과")]
         df = pd.DataFrame(symptoms_data, columns=['symptom', 'department'])
 
